@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanvithkar Mekala — Security Analyst Portfolio</title>
+<meta name="description" content="Shanvithkar Mekala — Aspiring SOC Analyst. CompTIA Security+ certified, TryHackMe Top 10%.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1419;
+    --bg-raised:#161D24;
+    --bg-raised-2:#1C242C;
+    --line:#2A3440;
+    --text:#E8E6E1;
+    --text-dim:#8A9199;
+    --text-faint:#5C6570;
+    --amber:#E8A33D;
+    --amber-dim:#8a6526;
+    --teal:#3D9C8E;
+    --red:#C25450;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--amber); color:var(--bg); }
+
+  a{ color:inherit; text-decoration:none; }
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:2px; }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- scanline / grid ambience ---------- */
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity:0.18;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 70%);
+  }
+
+  /* ---------- top nav ---------- */
+  header.topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,20,25,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:920px; margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-id{ font-family:var(--mono); font-size:13px; color:var(--text-dim); letter-spacing:0.02em; }
+  .nav-id .dot{ color:var(--teal); }
+  nav.links{ display:flex; gap:22px; font-family:var(--mono); font-size:13px; }
+  nav.links a{ color:var(--text-dim); transition:color .15s; }
+  nav.links a:hover{ color:var(--amber); }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--line); color:var(--text); width:36px; height:36px; border-radius:4px; font-family:var(--mono); }
+
+  @media (max-width:640px){
+    nav.links{ display:none; }
+    .nav-toggle{ display:inline-flex; align-items:center; justify-content:center; }
+    nav.links.open{
+      display:flex; position:absolute; top:100%; left:0; right:0;
+      background:var(--bg-raised); flex-direction:column; padding:16px 28px; gap:14px;
+      border-bottom:1px solid var(--line);
+    }
+  }
+
+  /* ---------- hero / terminal ---------- */
+  .hero{ position:relative; z-index:1; padding:84px 0 70px; }
+  .terminal{
+    background:var(--bg-raised);
+    border:1px solid var(--line);
+    border-radius:8px;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+    overflow:hidden;
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:10px 14px; border-bottom:1px solid var(--line);
+    background:var(--bg-raised-2);
+  }
+  .term-dot{ width:10px; height:10px; border-radius:50%; }
+  .term-bar .term-title{
+    margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-faint);
+  }
+  .term-body{
+    padding:26px 28px 34px;
+    font-family:var(--mono);
+    font-size:14px;
+    min-height:230px;
+  }
+  .term-line{ color:var(--text-dim); margin-bottom:4px; }
+  .term-prompt{ color:var(--teal); }
+  .term-output{ color:var(--text); white-space:pre-wrap; }
+  .cursor{
+    display:inline-block; width:8px; height:16px; background:var(--amber);
+    vertical-align:-3px; animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-name{
+    font-family:var(--mono); font-weight:800; letter-spacing:-0.01em;
+    font-size:clamp(30px, 6vw, 46px);
+    margin:26px 0 6px;
+    color:var(--text);
+  }
+  .hero-role{
+    font-family:var(--mono); font-size:15px; color:var(--amber);
+    margin-bottom:18px;
+  }
+  .hero-desc{ max-width:560px; color:var(--text-dim); font-size:16px; }
+
+  .hero-ctas{ display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:11px 20px;
+    border-radius:5px; border:1px solid var(--line); display:inline-flex; align-items:center; gap:8px;
+    transition:all .15s;
+  }
+  .btn-primary{ background:var(--amber); color:#1a1305; border-color:var(--amber); font-weight:700;}
+  .btn-primary:hover{ background:#f2b657; }
+  .btn-ghost{ color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--amber); color:var(--amber); }
+
+  /* ---------- section shell, styled as log entries ---------- */
+  section{ position:relative; z-index:1; padding:60px 0; border-top:1px solid var(--line); }
+  .log-meta{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:28px; flex-wrap:wrap;
+  }
+  .log-tag{
+    font-family:var(--mono); font-size:12px; color:var(--bg);
+    background:var(--teal); padding:3px 9px; border-radius:3px; font-weight:700;
+    letter-spacing:0.04em;
+  }
+  .log-tag.warn{ background:var(--amber); }
+  .log-time{ font-family:var(--mono); font-size:12px; color:var(--text-faint); }
+  h2.sec-title{
+    font-family:var(--mono); font-size:22px; font-weight:700; color:var(--text);
+    margin-bottom:4px;
+  }
+
+  /* ---------- stats ---------- */
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+  }
+  .stat{ background:var(--bg-raised); padding:22px 14px; text-align:center; }
+  .stat-num{ font-family:var(--mono); font-size:clamp(20px,4vw,28px); font-weight:800; color:var(--amber); }
+  .stat-label{ font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-top:6px; letter-spacing:0.03em; }
+  @media (max-width:560px){ .stat-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- about ---------- */
+  .about-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:36px; }
+  .about-text p{ color:var(--text-dim); margin-bottom:14px; font-size:15px; }
+  .about-text strong{ color:var(--text); font-weight:600; }
+  .skill-block{ margin-bottom:16px; }
+  .skill-block .label{
+    font-family:var(--mono); font-size:11px; color:var(--teal); letter-spacing:0.05em;
+    margin-bottom:8px; display:block;
+  }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .pill{
+    font-family:var(--mono); font-size:12px; color:var(--text-dim);
+    border:1px solid var(--line); padding:4px 10px; border-radius:4px;
+  }
+  @media (max-width:720px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- projects ---------- */
+  .proj-card{
+    background:var(--bg-raised); border:1px solid var(--line); border-radius:8px;
+    padding:26px 26px; margin-bottom:18px; transition:border-color .15s, transform .15s;
+  }
+  .proj-card:hover{ border-color:var(--amber-dim); transform:translateY(-2px); }
+  .proj-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .proj-title{ font-family:var(--mono); font-size:17px; font-weight:700; color:var(--text); }
+  .proj-link{
+    font-family:var(--mono); font-size:12px; color:var(--teal); border:1px solid var(--teal);
+    padding:5px 11px; border-radius:4px; white-space:nowrap; transition:all .15s;
+  }
+  .proj-link:hover{ background:var(--teal); color:var(--bg); }
+  .proj-desc{ color:var(--text-dim); font-size:14px; margin:12px 0 14px; }
+  .proj-stats{ display:flex; gap:18px; margin-bottom:14px; flex-wrap:wrap; }
+  .proj-stat{ font-family:var(--mono); font-size:12px; color:var(--amber); }
+  .proj-stat span{ color:var(--text-faint); }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .tag{ font-family:var(--mono); font-size:11px; color:var(--text-faint); background:var(--bg-raised-2); padding:3px 8px; border-radius:3px; }
+
+  /* ---------- certs ---------- */
+  .cert-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .cert-item{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:13px; color:var(--text-dim);
+    background:var(--bg-raised); border:1px solid var(--line); padding:12px 16px; border-radius:6px;
+  }
+  .cert-item .check{ color:var(--teal); font-weight:700; }
+  @media (max-width:600px){ .cert-list{ grid-template-columns:1fr; } }
+
+  /* ---------- contact / footer ---------- */
+  footer{ position:relative; z-index:1; padding:60px 0 50px; border-top:1px solid var(--line); }
+  .contact-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top:22px; }
+  .foot-bottom{
+    margin-top:50px; padding-top:20px; border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:12px; color:var(--text-faint);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header class="topnav">
+  <div class="nav-inner">
+    <div class="nav-id"><span class="dot">●</span> shanvithkar@portfolio<span class="dot">:~$</span></div>
+    <nav class="links">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#certs">certs</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">≡</button>
+  </div>
+  <nav class="links" id="mobileNav">
+    <a href="#about">about</a>
+    <a href="#projects">projects</a>
+    <a href="#certs">certs</a>
+    <a href="#contact">contact</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="top">
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot" style="background:#C25450"></div>
+        <div class="term-dot" style="background:#E8A33D"></div>
+        <div class="term-dot" style="background:#3D9C8E"></div>
+        <div class="term-title">whoami.sh</div>
+      </div>
+      <div class="term-body" id="termBody"></div>
+    </div>
+
+    <h1 class="hero-name">Shanvithkar Mekala</h1>
+    <div class="hero-role">Aspiring SOC Analyst · CompTIA Security+ Certified · TryHackMe Top 10%</div>
+    <p class="hero-desc">Computer Engineering graduate focused on threat detection, log analysis, and incident response. I learn by building — simulating real attacks and studying what happens when systems break.</p>
+
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://drive.google.com/uc?export=download&id=1VZmF7JDyUMpKRVeldV6kk8XVhNtBYp4z" id="resumeBtn" target="_blank" rel="noopener">↓ Download Resume</a>
+      <a class="btn btn-ghost" href="https://github.com/Shanvithkar" target="_blank" rel="noopener">GitHub →</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shanvithkar-mekala/" target="_blank" rel="noopener">LinkedIn →</a>
+      <a class="btn btn-ghost" href="https://tryhackme.com/p/Mekalashanvithkar" target="_blank" rel="noopener">TryHackMe →</a>
+    </div>
+  </section>
+
+  <section id="stats" aria-label="Achievements">
+    <div class="stat-grid">
+      <div class="stat"><div class="stat-num">Top 10%</div><div class="stat-label">GLOBAL RANK</div></div>
+      <div class="stat"><div class="stat-num">LVL 8</div><div class="stat-label">HACKER TIER</div></div>
+      <div class="stat"><div class="stat-num">4,500+</div><div class="stat-label">TRYHACKME PTS</div></div>
+      <div class="stat"><div class="stat-num">55</div><div class="stat-label">ROOMS CLEARED</div></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="log-meta"><span class="log-tag">INFO</span><span class="log-time">about.log</span></div>
+    <h2 class="sec-title">About</h2>
+    <div class="about-grid" style="margin-top:22px;">
+      <div class="about-text">
+        <p>I'm a <strong>Computer Engineering graduate</strong> (B.Tech, Lovely Professional University, 2026) who'd rather break something safely in a lab than just read about how it breaks. My background spans penetration testing fundamentals, Linux system hardening, and hands-on log analysis — backed by a <strong>CompTIA Security+</strong> certification and a <strong>Top 10% global ranking on TryHackMe</strong>.</p>
+        <p>Currently looking for a <strong>SOC Analyst or Cybersecurity Analyst</strong> role where I can apply threat detection, log analysis, and incident response skills in a live security operations environment.</p>
+      </div>
+      <div class="about-skills">
+        <div class="skill-block">
+          <span class="label">SOC &amp; DETECTION</span>
+          <div class="pill-row">
+            <span class="pill">Splunk</span><span class="pill">MS Sentinel</span><span class="pill">Log Analysis</span><span class="pill">Threat Intel</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <span class="label">SECURITY TOOLS</span>
+          <div class="pill-row">
+            <span class="pill">Wireshark</span><span class="pill">Nmap</span><span class="pill">Metasploit</span><span class="pill">Burp Suite</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <span class="label">SYSTEMS</span>
+          <div class="pill-row">
+            <span class="pill">RHEL</span><span class="pill">Python</span><span class="pill">Bash</span><span class="pill">SELinux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="log-meta"><span class="log-tag warn">EVENT</span><span class="log-time">projects.log</span></div>
+    <h2 class="sec-title">Featured Projects</h2>
+
+    <div style="margin-top:22px;">
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">🍯 Ransomware Interaction Honeypot</div>
+          <a class="proj-link" href="https://github.com/Shanvithkar/Ransomware-Interaction-Honeypot-using-Behavioural-Logging" target="_blank" rel="noopener">View Repo →</a>
+        </div>
+        <p class="proj-desc">Deployed a Cowrie SSH honeypot in a virtualized lab to capture real attacker behavior — login attempts, session activity, and command execution. Simulated attacks from a separate machine, then built Python scripts for timeline-based log analysis. Integrated Elasticsearch for centralized logging and Matplotlib for activity visualization.</p>
+        <div class="proj-stats">
+          <div class="proj-stat">[X]+ <span>login attempts captured</span></div>
+          <div class="proj-stat">[Y] <span>unique source IPs</span></div>
+          <div class="proj-stat">[Z] <span>days monitored</span></div>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Cowrie</span><span class="tag">Elasticsearch</span><span class="tag">Matplotlib</span><span class="tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">🔐 Automated PKI Certificate Lifecycle Management</div>
+          <a class="proj-link" href="https://github.com/Shanvithkar" target="_blank" rel="noopener">View Repo →</a>
+        </div>
+        <p class="proj-desc">Built a Python CLI tool automating key pair generation, CSR creation, and X.509 certificate issuance via OpenSSL — including a custom Certificate Authority for signing, revocation, and CRL generation.</p>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">OpenSSL</span><span class="tag">PKI</span><span class="tag">CLI</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">🐧 Linux System Hardening</div>
+          <span class="log-time" style="font-size:11px;">Academic Lab Project</span>
+        </div>
+        <p class="proj-desc">Hands-on RHEL administration: user and permission management, SELinux policy configuration, and firewall hardening to reduce attack surface across lab environments.</p>
+        <div class="tag-row">
+          <span class="tag">RHEL</span><span class="tag">SELinux</span><span class="tag">Firewall</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="log-meta"><span class="log-tag">INFO</span><span class="log-time">certifications.log</span></div>
+    <h2 class="sec-title">Certifications</h2>
+    <div class="cert-list" style="margin-top:22px;">
+      <div class="cert-item"><span class="check">✓</span> CompTIA Security+ (SY0-701)</div>
+      <div class="cert-item"><span class="check">✓</span> Jr. Penetration Tester — TryHackMe</div>
+      <div class="cert-item"><span class="check">✓</span> Ethical Hacking Essentials — EC-Council</div>
+      <div class="cert-item"><span class="check">✓</span> Digital Forensics Essentials — EC-Council</div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="log-meta"><span class="log-tag warn">ALERT</span><span class="log-time">status: open_to_work</span></div>
+    <h2 class="sec-title">Let's Connect</h2>
+    <p style="color:var(--text-dim); margin-top:10px; max-width:520px;">Actively looking for SOC Analyst / Cybersecurity Analyst roles. Open to conversations, referrals, and feedback.</p>
+    <div class="contact-row">
+      <a class="btn btn-primary" href="mailto:shanvithkarm@gmail.com">✉ shanvithkarm@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/shanvithkar-mekala/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/Shanvithkar" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://tryhackme.com/p/Mekalashanvithkar" target="_blank" rel="noopener">TryHackMe</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Shanvithkar Mekala</span>
+      <span>Kothagudem, Telangana, India</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  navToggle.addEventListener('click', () => mobileNav.classList.toggle('open'));
+
+  // Resume download is now wired directly via href on #resumeBtn (Google Drive direct-download link)
+
+  // Terminal boot sequence
+  const lines = [
+    { type:'cmd', text:'whoami' },
+    { type:'out', text:'shanvithkar_mekala' },
+    { type:'cmd', text:'cat role.txt' },
+    { type:'out', text:'Aspiring SOC Analyst — threat detection & incident response' },
+    { type:'cmd', text:'cat status.txt' },
+    { type:'out', text:'CompTIA Security+ certified | TryHackMe Top 10% (Level 8 — HACKER)' },
+    { type:'cmd', text:'echo "looking for: SOC Analyst / Cybersecurity Analyst roles"' },
+    { type:'out', text:'looking for: SOC Analyst / Cybersecurity Analyst roles' },
+  ];
+
+  const termBody = document.getElementById('termBody');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function renderStatic(){
+    termBody.innerHTML = lines.map(l => {
+      if(l.type === 'cmd') return `<div class="term-line"><span class="term-prompt">guest@portfolio:~$</span> ${l.text}</div>`;
+      return `<div class="term-output">${l.text}</div>`;
+    }).join('') + '<span class="cursor"></span>';
+  }
+
+  async function typeLine(el, text, speed){
+    for(let i=0;i<=text.length;i++){
+      el.textContent = text.slice(0,i);
+      await new Promise(r => setTimeout(r, speed));
+    }
+  }
+
+  async function bootSequence(){
+    for(const l of lines){
+      const div = document.createElement('div');
+      div.className = l.type === 'cmd' ? 'term-line' : 'term-output';
+      if(l.type === 'cmd'){
+        const prompt = document.createElement('span');
+        prompt.className = 'term-prompt';
+        prompt.textContent = 'guest@portfolio:~$ ';
+        div.appendChild(prompt);
+        const cmdSpan = document.createElement('span');
+        div.appendChild(cmdSpan);
+        termBody.appendChild(div);
+        await typeLine(cmdSpan, l.text, 28);
+        await new Promise(r => setTimeout(r, 180));
+      } else {
+        div.textContent = l.text;
+        termBody.appendChild(div);
+        await new Promise(r => setTimeout(r, 220));
+      }
+    }
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    termBody.appendChild(cursor);
+  }
+
+  if(prefersReduced){
+    renderStatic();
+  } else {
+    bootSequence();
+  }
+</script>
+
+</body>
+</html>
